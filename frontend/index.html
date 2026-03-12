@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Humana Provider Voice Agent Prototype</title>
+    <!-- Use Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-mesh">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+    
+    <div class="glass-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <i class="fa-solid fa-heart-pulse"></i>
+                <h1>Humana Provider Connect</h1>
+            </div>
+            <p class="subtitle">AI-Powered Voice Eligibility & Claim Status</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="app-main">
+            <!-- Output Console -->
+            <div class="chat-console" id="chat-console">
+                <div class="message system">
+                    <div class="avatar"><i class="fa-solid fa-robot"></i></div>
+                    <div class="text">
+                        Hello! I am your Humana Provider Assistant. I can help check patient eligibility, claim statuses, and coverage details. Click the microphone below to speak. Give me a Member ID to get started!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard/Extraction Panel -->
+            <div class="dashboard-panel">
+                <h3><i class="fa-solid fa-chart-pie"></i> NLP Extraction Engine</h3>
+                <div class="data-grid" id="nlp-data">
+                    <div class="data-item">
+                        <span class="label">Detected Intent</span>
+                        <span class="value" id="val-intent">Waiting...</span>
+                    </div>
+                    <!-- Entities dynamically populate here -->
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="controls-section">
+                <button type="button" class="mic-button" id="mic-btn">
+                    <i class="fa-solid fa-microphone"></i>
+                </button>
+                <div class="mic-status" id="mic-status">Press to speak</div>
+                
+                <div class="example-queries">
+                    <p><strong>Try asking:</strong></p>
+                    <ul>
+                        <li>"Check eligibility for patient Jane Doe, Member ID 1234567"</li>
+                        <li>"What is the claim status for Member ID 98765?"</li>
+                        <li>"Is procedure code XJ200 covered?"</li>
+                        <li>"My patient has a cold, what is their coverage?"</li>
+                    </ul>
+                </div>
+
+                <div class="manual-input">
+                    <input type="text" id="text-input" placeholder="Or type your query here for testing..." autocomplete="off"/>
+                    <button type="button" id="send-btn" class="send-button">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Script for logic -->
+    <script src="app.js"></script>
+</body>
+</html>
